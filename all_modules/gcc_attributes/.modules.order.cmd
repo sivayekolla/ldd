@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/gcc_attributes/modules.order := {   echo /home/siva/Desktop/all_modules/gcc_attributes/alias.o; :; } > /home/siva/Desktop/all_modules/gcc_attributes/modules.order

@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/tainted/tain.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/siva/Desktop/all_modules/tainted/tain.ko /home/siva/Desktop/all_modules/tainted/tain.o /home/siva/Desktop/all_modules/tainted/tain.mod.o

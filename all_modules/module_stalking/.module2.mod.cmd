@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/module_stalking/module2.mod := printf '%s\n'   module2.o | awk '!x[$$0]++ { print("/home/siva/Desktop/all_modules/module_stalking/"$$0) }' > /home/siva/Desktop/all_modules/module_stalking/module2.mod

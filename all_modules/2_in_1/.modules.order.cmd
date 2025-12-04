@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/2_in_1/modules.order := {   echo /home/siva/Desktop/2_in_1/hello_11.o;   echo /home/siva/Desktop/2_in_1/hello_1.o;   echo /home/siva/Desktop/2_in_1/hello_2.o; :; } > /home/siva/Desktop/2_in_1/modules.order

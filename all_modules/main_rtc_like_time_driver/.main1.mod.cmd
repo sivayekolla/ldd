@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/main_rtc_like_time_driver/main1.mod := printf '%s\n'   main1.o | awk '!x[$$0]++ { print("/home/siva/Desktop/all_modules/main_rtc_like_time_driver/"$$0) }' > /home/siva/Desktop/all_modules/main_rtc_like_time_driver/main1.mod

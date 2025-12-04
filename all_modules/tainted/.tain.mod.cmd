@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/tainted/tain.mod := printf '%s\n'   tain.o | awk '!x[$$0]++ { print("/home/siva/Desktop/all_modules/tainted/"$$0) }' > /home/siva/Desktop/all_modules/tainted/tain.mod

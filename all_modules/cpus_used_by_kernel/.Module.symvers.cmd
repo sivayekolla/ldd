@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/cpus_used_by_kernel/Module.symvers :=  scripts/mod/modpost -M -m -a      -o /home/siva/Desktop/all_modules/cpus_used_by_kernel/Module.symvers -T /home/siva/Desktop/all_modules/cpus_used_by_kernel/modules.order -i Module.symvers -e 

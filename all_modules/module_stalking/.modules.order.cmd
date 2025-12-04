@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/module_stalking/modules.order := {   echo /home/siva/Desktop/all_modules/module_stalking/module1.o;   echo /home/siva/Desktop/all_modules/module_stalking/module2.o; :; } > /home/siva/Desktop/all_modules/module_stalking/modules.order

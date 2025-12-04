@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/oops/oops_test.mod := printf '%s\n'   oops_test.o | awk '!x[$$0]++ { print("/home/siva/Desktop/all_modules/oops/"$$0) }' > /home/siva/Desktop/all_modules/oops/oops_test.mod

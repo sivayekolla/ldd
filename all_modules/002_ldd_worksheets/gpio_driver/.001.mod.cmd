@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/002_ldd_worksheets/gpio_driver/001.mod := printf '%s\n'   001.o | awk '!x[$$0]++ { print("/home/siva/Desktop/all_modules/002_ldd_worksheets/gpio_driver/"$$0) }' > /home/siva/Desktop/all_modules/002_ldd_worksheets/gpio_driver/001.mod

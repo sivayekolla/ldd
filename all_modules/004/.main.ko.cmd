@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/004/main.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/siva/Desktop/all_modules/004/main.ko /home/siva/Desktop/all_modules/004/main.o /home/siva/Desktop/all_modules/004/main.mod.o

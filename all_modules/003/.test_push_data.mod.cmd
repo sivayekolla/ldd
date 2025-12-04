@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/003/test_push_data.mod := printf '%s\n'   test_push_data.o | awk '!x[$$0]++ { print("/home/siva/Desktop/all_modules/003/"$$0) }' > /home/siva/Desktop/all_modules/003/test_push_data.mod

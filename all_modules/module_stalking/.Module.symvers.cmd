@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/module_stalking/Module.symvers :=  scripts/mod/modpost -M -m -a      -o /home/siva/Desktop/all_modules/module_stalking/Module.symvers -T /home/siva/Desktop/all_modules/module_stalking/modules.order -i Module.symvers -e 

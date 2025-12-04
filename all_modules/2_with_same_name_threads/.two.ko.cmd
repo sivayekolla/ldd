@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/2_with_same_name_threads/two.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/siva/Desktop/all_modules/2_with_same_name_threads/two.ko /home/siva/Desktop/all_modules/2_with_same_name_threads/two.o /home/siva/Desktop/all_modules/2_with_same_name_threads/two.mod.o

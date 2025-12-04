@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/cpus_used_by_kernel/one.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/siva/Desktop/all_modules/cpus_used_by_kernel/one.ko /home/siva/Desktop/all_modules/cpus_used_by_kernel/one.o /home/siva/Desktop/all_modules/cpus_used_by_kernel/one.mod.o

@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/log_level_check/check.mod := printf '%s\n'   check.o | awk '!x[$$0]++ { print("/home/siva/Desktop/all_modules/log_level_check/"$$0) }' > /home/siva/Desktop/all_modules/log_level_check/check.mod

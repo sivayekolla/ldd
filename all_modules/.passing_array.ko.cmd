@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/passing_array.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/siva/Desktop/all_modules/passing_array.ko /home/siva/Desktop/all_modules/passing_array.o /home/siva/Desktop/all_modules/passing_array.mod.o

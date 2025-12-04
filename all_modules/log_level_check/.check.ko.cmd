@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/log_level_check/check.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/siva/Desktop/all_modules/log_level_check/check.ko /home/siva/Desktop/all_modules/log_level_check/check.o /home/siva/Desktop/all_modules/log_level_check/check.mod.o

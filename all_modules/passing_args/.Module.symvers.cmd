@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/passing_args/Module.symvers :=  scripts/mod/modpost -M -m -a      -o /home/siva/Desktop/passing_args/Module.symvers -T /home/siva/Desktop/passing_args/modules.order -i Module.symvers -e 

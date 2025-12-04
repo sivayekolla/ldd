@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/main_rtc_like_time_driver/Module.symvers :=  scripts/mod/modpost -M -m -a      -o /home/siva/Desktop/all_modules/main_rtc_like_time_driver/Module.symvers -T /home/siva/Desktop/all_modules/main_rtc_like_time_driver/modules.order -i Module.symvers -e 

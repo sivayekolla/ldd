@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/2_kern_threads/modules.order := {   echo /home/siva/Desktop/all_modules/2_kern_threads/two.o; :; } > /home/siva/Desktop/all_modules/2_kern_threads/modules.order

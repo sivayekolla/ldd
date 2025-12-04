@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/main_rtc_like_time_driver/main1.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/siva/Desktop/all_modules/main_rtc_like_time_driver/main1.ko /home/siva/Desktop/all_modules/main_rtc_like_time_driver/main1.o /home/siva/Desktop/all_modules/main_rtc_like_time_driver/main1.mod.o

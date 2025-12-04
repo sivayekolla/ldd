@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/tainted/Module.symvers :=  scripts/mod/modpost -M -m -a      -o /home/siva/Desktop/all_modules/tainted/Module.symvers -T /home/siva/Desktop/all_modules/tainted/modules.order -i Module.symvers -e 

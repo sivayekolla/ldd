@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/oops/oops_test.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/siva/Desktop/all_modules/oops/oops_test.ko /home/siva/Desktop/all_modules/oops/oops_test.o /home/siva/Desktop/all_modules/oops/oops_test.mod.o

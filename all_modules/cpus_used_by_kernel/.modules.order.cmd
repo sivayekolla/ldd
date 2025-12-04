@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/cpus_used_by_kernel/modules.order := {   echo /home/siva/Desktop/all_modules/cpus_used_by_kernel/one.o; :; } > /home/siva/Desktop/all_modules/cpus_used_by_kernel/modules.order

@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/2_with_same_name_threads/two.mod := printf '%s\n'   two.o | awk '!x[$$0]++ { print("/home/siva/Desktop/all_modules/2_with_same_name_threads/"$$0) }' > /home/siva/Desktop/all_modules/2_with_same_name_threads/two.mod

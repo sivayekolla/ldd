@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/all_modules/2_kern_threads/Module.symvers :=  scripts/mod/modpost -M -m -a      -o /home/siva/Desktop/all_modules/2_kern_threads/Module.symvers -T /home/siva/Desktop/all_modules/2_kern_threads/modules.order -i Module.symvers -e 
