@@ -5,9 +5,7 @@
 #include <linux/uaccess.h>
  
 MODULE_LICENSE("GPL");
-MODULE_AUTHOR("Mounika");
-MODULE_DESCRIPTION("Example Linux Misc Driver");
- 
+
 #define BUF_SIZE 128
 static char kernel_buffer[BUF_SIZE] = "Hello from misc driver!\n";
  
