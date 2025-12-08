@@ -8,8 +8,7 @@
 #include <linux/ioctl.h>
  
 MODULE_LICENSE("GPL");
-MODULE_AUTHOR("Mounika");
-MODULE_DESCRIPTION("Driver Example Using CAP_SYS_MODULE");
+
  
 #define DEVICE_NAME "cap_mod_dev"
 #define IOCTL_PRIV_OP _IO('m', 1) // privileged operation
