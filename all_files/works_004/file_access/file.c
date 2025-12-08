@@ -4,8 +4,6 @@
 #include <linux/uaccess.h>
  
 MODULE_LICENSE("GPL");
-MODULE_AUTHOR("Mounika");
-MODULE_DESCRIPTION("Example driver showing access_ok usage");
  
 #define BUF_SIZE 128
  
