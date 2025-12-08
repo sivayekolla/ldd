@@ -4,8 +4,6 @@
 #include <linux/cdev.h>
  
 MODULE_LICENSE("GPL");
-MODULE_AUTHOR("Mounika");
-MODULE_DESCRIPTION("Simple char driver with dynamic dev allocation");
  
 static dev_t dev_number;          // holds major and minor
 static struct cdev my_cdev;
