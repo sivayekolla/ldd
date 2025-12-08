@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/works_004/dynamic_device_no/dyn.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/siva/Desktop/works_004/dynamic_device_no/dyn.ko /home/siva/Desktop/works_004/dynamic_device_no/dyn.o /home/siva/Desktop/works_004/dynamic_device_no/dyn.mod.o

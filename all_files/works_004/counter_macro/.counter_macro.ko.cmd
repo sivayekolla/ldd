@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/works_004/counter_macro/counter_macro.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/siva/Desktop/works_004/counter_macro/counter_macro.ko /home/siva/Desktop/works_004/counter_macro/counter_macro.o /home/siva/Desktop/works_004/counter_macro/counter_macro.mod.o

@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/works_004/counter_macro/counter_macro.mod := printf '%s\n'   counter_macro.o | awk '!x[$$0]++ { print("/home/siva/Desktop/works_004/counter_macro/"$$0) }' > /home/siva/Desktop/works_004/counter_macro/counter_macro.mod

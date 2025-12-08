@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/works_004/io_struct/io.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/siva/Desktop/works_004/io_struct/io.ko /home/siva/Desktop/works_004/io_struct/io.o /home/siva/Desktop/works_004/io_struct/io.mod.o

@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/works_004/alloc_chrdev.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/siva/Desktop/works_004/alloc_chrdev.ko /home/siva/Desktop/works_004/alloc_chrdev.o /home/siva/Desktop/works_004/alloc_chrdev.mod.o

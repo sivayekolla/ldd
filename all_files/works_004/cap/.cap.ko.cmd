@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/works_004/cap/cap.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/siva/Desktop/works_004/cap/cap.ko /home/siva/Desktop/works_004/cap/cap.o /home/siva/Desktop/works_004/cap/cap.mod.o

@@ -1,0 +1,1 @@
+savedcmd_/home/siva/Desktop/works_004/dynamic_device_no/dyn.mod := printf '%s\n'   dyn.o | awk '!x[$$0]++ { print("/home/siva/Desktop/works_004/dynamic_device_no/"$$0) }' > /home/siva/Desktop/works_004/dynamic_device_no/dyn.mod
