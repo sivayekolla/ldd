@@ -1,0 +1,1 @@
+savedcmd_/home/shiva/Desktop/syncro/semaphore/syn.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/shiva/Desktop/syncro/semaphore/syn.ko /home/shiva/Desktop/syncro/semaphore/syn.o /home/shiva/Desktop/syncro/semaphore/syn.mod.o

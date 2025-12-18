@@ -1,0 +1,1 @@
+savedcmd_/home/shiva/Desktop/syncro/atomic_var/ato.mod := printf '%s\n'   ato.o | awk '!x[$$0]++ { print("/home/shiva/Desktop/syncro/atomic_var/"$$0) }' > /home/shiva/Desktop/syncro/atomic_var/ato.mod

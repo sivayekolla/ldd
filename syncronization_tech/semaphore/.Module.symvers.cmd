@@ -1,0 +1,1 @@
+savedcmd_/home/shiva/Desktop/syncro/semaphore/Module.symvers :=  scripts/mod/modpost -M -m -a      -o /home/shiva/Desktop/syncro/semaphore/Module.symvers -T /home/shiva/Desktop/syncro/semaphore/modules.order -i Module.symvers -e 

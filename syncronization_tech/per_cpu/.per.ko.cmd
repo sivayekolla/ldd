@@ -1,0 +1,1 @@
+savedcmd_/home/shiva/Desktop/syncro/per_cpu/per.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/shiva/Desktop/syncro/per_cpu/per.ko /home/shiva/Desktop/syncro/per_cpu/per.o /home/shiva/Desktop/syncro/per_cpu/per.mod.o

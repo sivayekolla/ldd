@@ -1,0 +1,772 @@
+
+1. MUTEX
+Use Case: Smart Light Control (Exclusive access to light state)
+How Implemented:
+
+Each light has its own mutex (pthread_mutex_t lock)
+
+Threads lock mutex before accessing light state
+
+Critical section: toggle light state and brightness
+
+Unlock mutex after operation
+
+Sysfs interface for user-space control
+
+Kernel threads simulate multiple users
+
+Fine-grained locking per device
+
+Prevents race conditions in state changes
+
+Mutex initialized with mutex_init()
+
+Destroyed with mutex_destroy() on exit
+
+Key Points:
+
+Mutual exclusion for shared resources
+
+Only one thread can hold mutex at a time
+
+Sleeps if lock unavailable (not busy-wait)
+
+Use for longer critical sections
+
+Can cause deadlock if not used carefully
+
+Reentrant variants available
+
+Associated with specific resource
+
+Serializes access completely
+
+Kernel mutex different from userspace
+
+Use for device/driver locking
+
+2. SEMAPHORE
+Use Case: Parking Lot Management (Limited concurrent access)
+How Implemented:
+
+Counting semaphore tracks available spaces
+
+sema_init(&lot.spaces, TOTAL_SPACES)
+
+down()/down_timeout() to acquire space
+
+up() to release space
+
+Spinlock protects occupancy count
+
+Binary semaphores for printer access
+
+Limits concurrent resource usage
+
+Threads wait if no space available
+
+Timeout version prevents indefinite wait
+
+Sysfs shows current availability
+
+Key Points:
+
+Counting mechanism for resources
+
+Can allow multiple concurrent accesses
+
+Two types: counting and binary
+
+Operations: P/wait/down, V/signal/up
+
+Thread sleeps if semaphore unavailable
+
+No ownership concept
+
+Can be used across processes
+
+Good for producer-consumer problems
+
+Kernel semaphores vs userspace
+
+Use for resource pooling
+
+3. ATOMIC VARIABLES
+Use Case: Network Packet Counter (Lock-free counters)
+How Implemented:
+
+atomic64_t for packet and byte counts
+
+atomic64_inc(&stats.packet_count)
+
+atomic64_add(packet_size, &stats.byte_count)
+
+atomic64_read() for safe reading
+
+atomic_t for active senders count
+
+Lock-free operations on counters
+
+Memory barriers ensure visibility
+
+Procfs shows real-time statistics
+
+Timer periodically displays stats
+
+No locks needed for increments
+
+Key Points:
+
+Operations complete in single instruction
+
+No locking overhead
+
+Types: atomic_t, atomic64_t, atomic_long_t
+
+Operations: add, sub, inc, dec, read, set
+
+Compare-and-swap (CAS) operations
+
+Memory ordering variants available
+
+Use for simple counters/flags
+
+Not for complex data structures
+
+Hardware-supported atomicity
+
+Use when lock overhead is too high
+
+4. PER-CPU VARIABLES
+Use Case: CPU Temperature Monitor (Core-specific data)
+How Implemented:
+
+DEFINE_PER_CPU(struct cpu_temp_data, cpu_data)
+
+per_cpu(cpu_data, cpu) to access per-CPU data
+
+smp_call_function_single() to update specific CPU
+
+for_each_online_cpu() to iterate CPUs
+
+Thread affinity with pthread_setaffinity_np()
+
+No locking needed for CPU-local data
+
+Sysfs shows per-core temperatures
+
+Reduced cache line bouncing
+
+get_cpu()/put_cpu() for CPU pinning
+
+Each CPU maintains its own data copy
+
+Key Points:
+
+Data private to each CPU
+
+Eliminates locking for CPU-local data
+
+Reduces cache contention
+
+DEFINE_PER_CPU() for declaration
+
+per_cpu() macro for access
+
+get_cpu_var() with preemption disabled
+
+Use for CPU-specific statistics
+
+Good for performance counters
+
+Memory allocated per CPU
+
+Use when data accessed mostly by owning CPU
+
+5. SPINLOCK
+Use Case: Real-time Sensor Buffer (High-frequency data)
+How Implemented:
+
+spin_lock_init(&buffer.lock)
+
+spin_lock_irqsave(&buffer.lock, flags)
+
+spin_unlock_irqrestore(&buffer.lock, flags)
+
+Protects circular buffer operations
+
+Used in interrupt context simulation
+
+Busy-wait instead of sleeping
+
+Short critical sections only
+
+Reader and writer threads use same lock
+
+Overflow counting protected by spinlock
+
+smp_wmb() for write memory barrier
+
+Key Points:
+
+Busy-wait locking mechanism
+
+Use for very short critical sections
+
+Don't sleep while holding spinlock
+
+Disables preemption on current CPU
+
+Variants: spin_lock(), spin_lock_irqsave()
+
+Use in interrupt context
+
+Can cause deadlock if held too long
+
+Raw spinlock vs regular spinlock
+
+Spinlock debugging available
+
+Use when wait time < context switch time
+
+6. READ-WRITE LOCK
+Use Case: Configuration Database (Many readers, few writers)
+How Implemented:
+
+rwlock_init(&db.lock)
+
+read_lock(&db.lock) for readers
+
+read_unlock(&db.lock) after reading
+
+write_lock(&db.lock) for writers
+
+write_unlock(&db.lock) after writing
+
+Multiple readers can read concurrently
+
+Only one writer at a time
+
+Writers block all readers
+
+Readers see consistent snapshots
+
+Linked list of config entries protected
+
+Key Points:
+
+Allows concurrent reads
+
+Exclusive access for writes
+
+Readers don't block other readers
+
+Writers block everyone
+
+Starvation possible for writers
+
+Variants: read_lock(), write_lock()
+
+Prefer RCU for read-mostly data
+
+Can be implemented with mutex/semaphore
+
+Kernel rwlock vs userspace
+
+Use for frequently read, rarely written data
+
+7. SEQUENTIAL LOCK
+Use Case: System Statistics Monitor (Consistent reads)
+How Implemented:
+
+seqlock_init(&stats.lock)
+
+write_seqlock(&stats.lock) for updates
+
+write_sequnlock(&stats.lock) after update
+
+read_seqbegin(&seq) to start read
+
+read_seqretry(&stats.lock, seq) to check consistency
+
+Sequence counter tracks updates
+
+Readers retry if write occurred during read
+
+Writers increment sequence before and after
+
+Lock-free for readers when no contention
+
+Procfs shows retry count for consistency
+
+Key Points:
+
+Optimistic locking for readers
+
+Sequence counter protects data
+
+Readers check if data changed during read
+
+Writers have exclusive access
+
+Good for frequently read, occasionally written data
+
+Readers never block
+
+Use for statistics, counters
+
+seqlock_t data type
+
+Memory barriers handled internally
+
+Use when reads need consistency, not atomicity
+
+8. RCU (Read-Copy-Update)
+Use Case: Live Kernel Object Directory (Lock-free reads)
+How Implemented:
+
+list_add_rcu(&obj->list, &object_list)
+
+list_for_each_entry_rcu() for traversal
+
+rcu_read_lock()/rcu_read_unlock() for read-side
+
+synchronize_rcu() for grace period
+
+call_rcu(&obj->rcu, free_object_rcu) for deferred free
+
+RCU-protected linked list
+
+Readers access data without locks
+
+Writers update copy, then swap pointer
+
+Old data freed after grace period
+
+struct rcu_head for callback
+
+Key Points:
+
+Read-side completely lock-free
+
+Writers update copy, then atomically publish
+
+Old versions freed after all readers done
+
+Grace period ensures safe reclamation
+
+Use for read-mostly data structures
+
+rcu_dereference() for pointer access
+
+rcu_assign_pointer() for updates
+
+Types: Classic RCU, Tree RCU, Preemptible RCU
+
+Memory ordering handled automatically
+
+Use for frequently accessed, rarely updated data
+
+9. SEMAPHORE + RWLOCK (Combined)
+Use Case: Print Queue Manager (Resource + data locking)
+How Implemented:
+
+Binary semaphore for printer access
+
+Counting semaphore for printer pool
+
+RWLock for job queue protection
+
+down_trylock() for non-blocking acquire
+
+down_interruptible() for interruptible wait
+
+Readers use read_lock() for queue status
+
+Writers use write_lock() for job updates
+
+Multiple synchronization primitives combined
+
+Procfs shows combined status
+
+Each printer has its own binary semaphore
+
+Key Points:
+
+Combine different sync mechanisms
+
+Semaphore for resource counting
+
+RWLock for data structure protection
+
+Use right tool for each job
+
+Binary semaphores as mutex alternative
+
+down_timeout() for bounded waits
+
+down_interruptible() for signal handling
+
+Spinlock protects semaphore internals
+
+Can build complex sync systems
+
+Hierarchy: Resource → Data → Operations
+
+10. CONCURRENCY (All Techniques)
+Use Case: IoT Device Manager (Complete system)
+How Implemented:
+
+Atomic for device state
+
+Mutex for configuration changes
+
+Spinlock for high-frequency sensor data
+
+RWLock for status monitoring
+
+Sequential lock for statistics
+
+RCU for device list traversal
+
+Semaphore for resource limits
+
+Per-CPU for CPU-specific metrics
+
+Memory barriers for consistency
+
+Proper lock ordering to prevent deadlock
+
+Key Points:
+
+Choose based on access patterns
+
+Atomic for simple flags/counters
+
+Mutex for exclusive access
+
+Spinlock for very short sections
+
+RWLock for read-heavy data
+
+SeqLock for consistent statistics
+
+RCU for read-mostly linked lists
+
+Semaphore for resource pools
+
+Per-CPU for CPU-local data
+
+Always consider: contention, frequency, critical section size
+
+GENERAL RULES:
+When to use what:
+Mutex: Exclusive access, longer operations, sleep okay
+
+Spinlock: Very short ops, interrupt context, no sleep
+
+RWLock: Many readers, few writers, read-heavy
+
+RCU: Read-mostly, large data structures, lock-free reads
+
+SeqLock: Statistics, counters, readers need consistency
+
+Atomic: Simple counters, lock-free operations
+
+Semaphore: Resource counting, producer-consumer
+
+Per-CPU: CPU-local data, reduce cache contention
+
+Best Practices:
+Lock granularity: Fine-grained vs coarse-grained
+
+Lock ordering to prevent deadlocks
+
+Always release locks in reverse order
+
+Use lock debugging tools (lockdep)
+
+Consider lock contention and scalability
+
+Prefer lock-free algorithms when possible
+
+Document locking protocol
+
+Test with CONFIG_DEBUG_* options
+
+Use appropriate memory barriers
+
+Consider reader/writer ratios
+
+Common Patterns:
+Double-checked locking: Check, lock, check again
+
+Reader-writer: Many readers, exclusive writer
+
+Producer-consumer: Semaphores for buffer management
+
+RCU pattern: Copy, update, publish, reclaim
+
+SeqLock pattern: Read, process, validate
+
+Per-CPU counters: Aggregate local counters periodically
+
+Ticket lock: Fair spinlock variant
+
+MCS lock: Scalable spinlock for many CPUs
+
+Read-mostly: RCU for linked lists, SeqLock for arrays
+
+Hybrid: Combine techniques based on access patterns
+
+
+Essential Commands for Each Synchronization Technique
+1. MUTEX Commands
+c
+1. mutex_init(&lock);           // Initialize mutex
+2. mutex_lock(&lock);           // Acquire lock (sleep if busy)
+3. mutex_unlock(&lock);         // Release lock
+4. mutex_trylock(&lock);        // Try to lock (returns bool)
+5. mutex_destroy(&lock);        // Destroy mutex
+How They Work:
+
+mutex_init(): Sets up mutex structure, marks as unlocked
+
+mutex_lock():
+
+If unlocked → lock it, continue
+
+If locked → put thread to sleep, add to wait queue
+
+When awakened → try to acquire lock again
+
+mutex_unlock():
+
+Release lock
+
+Wake up first thread in wait queue
+
+mutex_trylock(): Non-blocking attempt, returns immediately
+
+mutex_destroy(): Clean up mutex resources
+
+2. SEMAPHORE Commands
+c
+1. sema_init(&sem, count);      // Initialize with count
+2. down(&sem);                  // Decrement (P operation)
+3. up(&sem);                    // Increment (V operation)
+4. down_interruptible(&sem);    // Interruptible decrement
+5. down_trylock(&sem);          // Non-blocking decrement
+How They Work:
+
+sema_init(): Sets initial count, wait queue empty
+
+down():
+
+If count > 0 → decrement count, continue
+
+If count = 0 → sleep until count increases
+
+up():
+
+Increment count
+
+Wake up waiting thread if any
+
+down_interruptible(): Can be interrupted by signals
+
+down_trylock(): Try without sleeping, returns success/fail
+
+3. ATOMIC VARIABLE Commands
+c
+1. atomic_set(&var, value);     // Set atomic variable
+2. atomic_read(&var);           // Read atomic variable
+3. atomic_inc(&var);            // Increment
+4. atomic_add(value, &var);     // Add value
+5. atomic_cmpxchg(&var, old, new); // Compare and swap
+How They Work:
+
+atomic_set(): Atomically writes value (single instruction)
+
+atomic_read(): Atomically reads value (ensures visibility)
+
+atomic_inc(): Single CPU instruction: lock addl $1, var
+
+atomic_add(): Atomic addition with memory barrier
+
+atomic_cmpxchg():
+
+Compare current value with old
+
+If equal → replace with new
+
+Returns original value
+
+4. PER-CPU VARIABLE Commands
+c
+1. DEFINE_PER_CPU(type, name);  // Declare per-CPU var
+2. per_cpu(name, cpu);          // Access var for CPU
+3. get_cpu_var(name);           // Get var + disable preempt
+4. put_cpu_var(name);           // Enable preempt
+5. for_each_possible_cpu(cpu);  // Iterate CPUs
+How They Work:
+
+DEFINE_PER_CPU(): Allocates memory for each CPU
+
+per_cpu(): Returns pointer to variable for specific CPU
+
+get_cpu_var():
+
+Disable preemption
+
+Get current CPU's variable
+
+put_cpu_var(): Re-enable preemption
+
+for_each_*_cpu(): Macros to iterate CPU masks
+
+5. SPINLOCK Commands
+c
+1. spin_lock_init(&lock);       // Initialize spinlock
+2. spin_lock(&lock);            // Acquire lock
+3. spin_unlock(&lock);          // Release lock
+4. spin_lock_irqsave(&lock, flags); // Lock + save IRQ state
+5. spin_trylock(&lock);         // Try without spinning
+How They Work:
+
+spin_lock_init(): Sets lock to unlocked state
+
+spin_lock():
+
+Disable preemption
+
+Spin in loop until lock available
+
+Use atomic test-and-set instruction
+
+spin_unlock():
+
+Set lock to unlocked
+
+Enable preemption
+
+spin_lock_irqsave(): Save interrupt flags, disable interrupts
+
+spin_trylock(): Single attempt, returns immediately
+
+6. READ-WRITE LOCK Commands
+c
+1. rwlock_init(&lock);          // Initialize RW lock
+2. read_lock(&lock);            // Acquire read lock
+3. read_unlock(&lock);          // Release read lock
+4. write_lock(&lock);           // Acquire write lock
+5. write_unlock(&lock);         // Release write lock
+How They Work:
+
+rwlock_init(): Initialize with no readers/writers
+
+read_lock():
+
+Wait if writer active
+
+Increment reader count
+
+Multiple readers can enter
+
+read_unlock(): Decrement reader count, wake writers if zero
+
+write_lock():
+
+Wait if readers or other writer active
+
+Get exclusive access
+
+write_unlock(): Release lock, wake waiting threads
+
+7. SEQUENTIAL LOCK Commands
+c
+1. seqlock_init(&lock);         // Initialize seq lock
+2. write_seqlock(&lock);        // Start write
+3. write_sequnlock(&lock);      // End write
+4. read_seqbegin(&lock);        // Start read
+5. read_seqretry(&lock, seq);   // Check if read valid
+How They Work:
+
+seqlock_init(): Initialize sequence counter to 0
+
+write_seqlock():
+
+Get exclusive access
+
+Increment sequence number (make odd)
+
+write_sequnlock(): Increment sequence number (make even)
+
+read_seqbegin(): Read current sequence number
+
+read_seqretry():
+
+Check if sequence changed during read
+
+If odd → writer active
+
+If changed → read was inconsistent
+
+8. RCU Commands
+c
+1. rcu_read_lock();             // Begin RCU read section
+2. rcu_read_unlock();           // End RCU read section
+3. synchronize_rcu();           // Wait for grace period
+4. call_rcu(&head, func);       // Deferred free with callback
+5. rcu_dereference(ptr);        // Safe pointer dereference
+How They Work:
+
+rcu_read_lock(): Disable preemption (or increment counter)
+
+rcu_read_unlock(): Re-enable preemption
+
+synchronize_rcu(): Wait for all existing readers to finish
+
+call_rcu(): Schedule callback after grace period
+
+rcu_dereference(): Memory barrier for pointer access
+
+9. SEMAPHORE + RWLOCK Combined
+c
+1. down_interruptible(&sem);    // Acquire resource
+2. up(&sem);                    // Release resource
+3. read_lock(&rwlock);          // Acquire read access
+4. read_unlock(&rwlock);        // Release read access
+5. down_trylock(&sem);          // Non-blocking resource check
+How They Work:
+
+down_interruptible(): Get resource, sleep if unavailable
+
+up(): Release resource for others
+
+read_lock(): Get concurrent read access to data
+
+read_unlock(): Release read access
+
+down_trylock(): Quick check if resource available
+
+10. GENERAL CONCURRENCY Commands
+c
+1. barrier();                   // Compiler memory barrier
+2. smp_mb();                    // CPU memory barrier
+3. might_sleep();               // Sleep debugging
+4. preempt_disable();           // Disable preemption
+5. local_irq_save(flags);       // Save/disable interrupts
+How They Work:
+
+barrier(): Prevent compiler reordering
+
+smp_mb(): Ensure memory operations complete
+
+might_sleep(): Mark function that might sleep
+
+preempt_disable(): Prevent task switching
+
+local_irq_save(): Save interrupt state, disable interrupts
+
+

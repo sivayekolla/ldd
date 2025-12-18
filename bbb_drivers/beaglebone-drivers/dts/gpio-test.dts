@@ -1,0 +1,18 @@
+/dts-v1/;
+/plugin/;
+
+/{
+    compatible = "ti,beaglebone-black";
+    
+    fragment@0 {
+        target = <&am33xx_pinmux>;
+        __overlay__ {
+            gpio_test_pins: pinmux_gpio_test_pins {
+                pinctrl-single,pins = <
+                    0x078 0x07   /* P9_12 = GPIO1_28, OUTPUT | MODE7 */
+                    0x070 0x27   /* P8_45 = GPIO2_6, INPUT | MODE7 */
+                >;
+            };
+        };
+    };
+};

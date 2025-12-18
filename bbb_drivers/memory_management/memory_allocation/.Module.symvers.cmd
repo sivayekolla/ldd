@@ -1,0 +1,1 @@
+savedcmd_/home/shiva/Desktop/bbb_drivers/memory_management/memory_allocation/Module.symvers :=  scripts/mod/modpost -M -m -a      -o /home/shiva/Desktop/bbb_drivers/memory_management/memory_allocation/Module.symvers -T /home/shiva/Desktop/bbb_drivers/memory_management/memory_allocation/modules.order -i Module.symvers -e 

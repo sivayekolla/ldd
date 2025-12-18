@@ -1,0 +1,1 @@
+savedcmd_/home/shiva/Desktop/syncro/atomic_var/ato.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/shiva/Desktop/syncro/atomic_var/ato.ko /home/shiva/Desktop/syncro/atomic_var/ato.o /home/shiva/Desktop/syncro/atomic_var/ato.mod.o

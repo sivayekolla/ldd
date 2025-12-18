@@ -1,0 +1,1 @@
+savedcmd_/home/shiva/Desktop/syncro/sequential_lock/seq.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/shiva/Desktop/syncro/sequential_lock/seq.ko /home/shiva/Desktop/syncro/sequential_lock/seq.o /home/shiva/Desktop/syncro/sequential_lock/seq.mod.o

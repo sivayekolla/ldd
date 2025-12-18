@@ -1,0 +1,34 @@
+cat > dts/gpio-test.dts << 'EOF'
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "ti,beaglebone", "ti,beaglebone-black";
+    part-number = "BB-GPIO-TEST";
+    version = "00A0";
+
+    fragment@0 {
+        target = <&am33xx_pinmux>;
+        __overlay__ {
+            gpio_test_pins: pinmux_gpio_test_pins {
+                pinctrl-single,pins = <
+                    0x078 0x07  /* P9_12 GPIO1_28 OUTPUT MODE7 */
+                >;
+            };
+        };
+    };
+
+    fragment@1 {
+        target = <&ocp>;
+        __overlay__ {
+            gpio_test {
+                compatible = "gpio-test";
+                pinctrl-names = "default";
+                pinctrl-0 = <&gpio_test_pins>;
+                status = "okay";
+            };
+        };
+    };
+};
+EOF
+

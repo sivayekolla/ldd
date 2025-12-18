@@ -1,0 +1,1 @@
+savedcmd_/home/shiva/Desktop/syncro/Read_Write_Lock/r_w.mod := printf '%s\n'   r_w.o | awk '!x[$$0]++ { print("/home/shiva/Desktop/syncro/Read_Write_Lock/"$$0) }' > /home/shiva/Desktop/syncro/Read_Write_Lock/r_w.mod

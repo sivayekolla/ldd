@@ -1,0 +1,1 @@
+savedcmd_/home/shiva/Desktop/syncro/mutex/Module.symvers :=  scripts/mod/modpost -M -m -a      -o /home/shiva/Desktop/syncro/mutex/Module.symvers -T /home/shiva/Desktop/syncro/mutex/modules.order -i Module.symvers -e 

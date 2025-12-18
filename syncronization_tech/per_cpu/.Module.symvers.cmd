@@ -1,0 +1,1 @@
+savedcmd_/home/shiva/Desktop/syncro/per_cpu/Module.symvers :=  scripts/mod/modpost -M -m -a      -o /home/shiva/Desktop/syncro/per_cpu/Module.symvers -T /home/shiva/Desktop/syncro/per_cpu/modules.order -i Module.symvers -e 

@@ -1,0 +1,1 @@
+savedcmd_/home/shiva/Desktop/syncro/Read_Write_Lock/r_w.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/shiva/Desktop/syncro/Read_Write_Lock/r_w.ko /home/shiva/Desktop/syncro/Read_Write_Lock/r_w.o /home/shiva/Desktop/syncro/Read_Write_Lock/r_w.mod.o

@@ -1,0 +1,1 @@
+savedcmd_/home/shiva/Desktop/syncro/sequential_lock/seq.mod := printf '%s\n'   seq.o | awk '!x[$$0]++ { print("/home/shiva/Desktop/syncro/sequential_lock/"$$0) }' > /home/shiva/Desktop/syncro/sequential_lock/seq.mod

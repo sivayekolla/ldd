@@ -1,0 +1,1 @@
+savedcmd_/home/shiva/Desktop/syncro/sem_rw/sem_rw.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/shiva/Desktop/syncro/sem_rw/sem_rw.ko /home/shiva/Desktop/syncro/sem_rw/sem_rw.o /home/shiva/Desktop/syncro/sem_rw/sem_rw.mod.o
